@@ -63,7 +63,7 @@ const Article = () => {
           <div className="">
             {/* Article cover image */}
             <img
-              src={"http://172.27.72.25:1337" + article.cover.url}
+              src={"http://localhost:1337" + article.cover.url}
               alt="Image Cover Placeholderrr"
               className="max-h-100 w-full bg-gray-300 object-cover rounded-lg"
             />
@@ -72,7 +72,7 @@ const Article = () => {
               {/* Author information */}
               <div className="flex flex-wrap items-center space-x-4 mt-4">
                 <img 
-                  src={"http://172.27.72.25:1337" + article.author.avatar.url} 
+                  src={"http://localhost:1337" + article.author.avatar.url} 
                   alt={article.author.name}
                   className="size-20 rounded-lg object-cover"
                 />

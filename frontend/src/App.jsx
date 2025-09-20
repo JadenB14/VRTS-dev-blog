@@ -12,7 +12,7 @@ import { Homepage, Article, Category } from "./pages/exportPages";
 function App() {
 
   const client = new ApolloClient({
-    uri: "http://172.27.72.25:1337/graphql",
+    uri: "http://localhost:1337/graphql",
     cache: new InMemoryCache(),
   });
 

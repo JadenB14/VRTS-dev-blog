@@ -1,0 +1,58 @@
+services:
+  # -------------------
+  # Strapi backend
+  # -------------------
+  strapi:
+    build: ./devblog-cms
+    container_name: strapi-app
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      NODE_ENV: production
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: strapi
+      APP_KEYS: someAppKey1,someAppKey2
+      API_TOKEN_SALT: someRandomSalt
+      ADMIN_JWT_SECRET: anotherRandomSecret
+      JWT_SECRET: yetAnotherRandomSecret
+    volumes:
+      - ./devblog-cms/data/uploads:/app/public/uploads
+    depends_on:
+      - db
+
+  # -------------------
+  # React/Vite frontend
+  # -------------------
+  frontend:
+    build: ./frontend
+    container_name: react-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - strapi
+
+  # -------------------
+  # Database
+  # -------------------
+  db:
+    image: postgres:15
+    container_name: strapi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: strapi
+      POSTGRES_DB: strapi
+    volumes:
+      - strapi-data:/var/lib/postgresql/data
+
+volumes:
+  strapi-data:

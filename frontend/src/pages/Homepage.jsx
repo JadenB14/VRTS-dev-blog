@@ -33,7 +33,12 @@ export default function Homepage() {
 
   // Handle loading and error states
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>Errorrr...</p>;
+  if (error) {
+    
+    console.log(error)
+
+    return <p>Errorrr...</p>;
+  }
   if (!data) return null;
 
   console.log("Homepage");
@@ -103,7 +108,7 @@ export default function Homepage() {
                 <div className="bg-white rounded-xl overflow-hidden drop-shadow-md h-[380px]">
                   {/* Article cover image */}
                   <img
-                    src={"http://172.27.72.25:1337" + article.cover.url}
+                    src={"http://localhost:1337" + article.cover.url}
                     alt="Image Placeholdersss"
                     className="h-48 w-full object-cover"
                   />
@@ -117,7 +122,7 @@ export default function Homepage() {
                     {/* Author info */}
                     <div className="flex items-center pt-4 absolute bottom-4">
                       <img
-                        src={"http://172.27.72.25:1337" + article.author.avatar.url}
+                        src={"http://localhost:1337" + article.author.avatar.url}
                         alt={article.author.name}
                         className="w-8 h-8 rounded-full mr-2"
                       />
